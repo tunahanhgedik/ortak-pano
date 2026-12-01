@@ -1,0 +1,24 @@
+name: Kartlari kontrol et
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  kart-kontrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kart basliklarini kontrol et
+        shell: bash
+        run: |
+          for kart in kartlar/*.md; do
+            if ! grep -qE '^# +[^[:space:]]' "$kart"; then
+              echo "Baslik eksik: $kart"
+              exit 1
+            fi
+          done
+          echo "Tum kartlarda baslik var."
